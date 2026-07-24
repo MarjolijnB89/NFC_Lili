@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Lili — noodcontact</title>
+<style>
+  :root{
+    --ink:#1b2430;
+    --paper:#ffffff;
+    --hazard:#c53434;
+    --hazard-deep:#8f2323;
+    --hazard-tint:#fdeceb;
+    --call:#2f6fed;
+    --call-deep:#1f4fb8;
+    --line:#e4e7ec;
+    --muted:#5b6472;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.35;
+  }
+  .wrap{
+    max-width:480px;
+    margin:0 auto;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+  }
+
+  /* hazard stripe header, doubles as a visual "this matters" cue for anyone, any language */
+  .stripe{
+    height:10px;
+    width:100%;
+    background:repeating-linear-gradient(
+      135deg,
+      var(--hazard) 0 18px,
+      #f3d9d6 18px 36px
+    );
+    flex-shrink:0;
+  }
+
+  header{
+    padding:28px 24px 18px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-size:13px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--muted);
+    font-weight:600;
+    margin:0 0 6px;
+  }
+  h1{
+    font-size:34px;
+    margin:0 0 4px;
+    letter-spacing:-0.01em;
+    font-weight:800;
+  }
+  .subline{
+    font-size:16px;
+    color:var(--muted);
+    margin:0;
+  }
+
+  nav.langs{
+    display:flex;
+    border-bottom:1px solid var(--line);
+    flex-shrink:0;
+  }
+  nav.langs button{
+    flex:1;
+    padding:14px 8px;
+    background:none;
+    border:none;
+    font-size:15px;
+    font-weight:700;
+    color:var(--muted);
+    border-bottom:3px solid transparent;
+    cursor:pointer;
+  }
+  nav.langs button.active{
+    color:var(--ink);
+    border-bottom-color:var(--call);
+  }
+
+  main{
+    padding:22px 24px 40px;
+    flex:1;
+  }
+  .panel{display:none;}
+  .panel.active{display:block;}
+
+  .alert{
+    background:var(--hazard-tint);
+    border:2px solid var(--hazard);
+    border-radius:14px;
+    padding:16px 18px;
+    margin:0 0 20px;
+  }
+  .alert .label{
+    font-size:12px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    font-weight:800;
+    color:var(--hazard-deep);
+    margin:0 0 4px;
+  }
+  .alert p{
+    margin:0;
+    font-size:19px;
+    font-weight:700;
+    color:var(--hazard-deep);
+  }
+
+  .lede{
+    font-size:19px;
+    margin:0 0 22px;
+  }
+  .lede strong{font-weight:800;}
+
+  .contacts{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin:0 0 22px;
+  }
+  a.call{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    background:var(--call);
+    color:#fff;
+    text-decoration:none;
+    padding:16px 18px;
+    border-radius:14px;
+    font-weight:700;
+  }
+  a.call:active{background:var(--call-deep);}
+  a.call .who{
+    font-size:13px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    opacity:.85;
+    display:block;
+    font-weight:700;
+    margin-bottom:2px;
+  }
+  a.call .num{
+    font-size:20px;
+    font-weight:800;
+    letter-spacing:.01em;
+  }
+  a.call .icon{
+    font-size:22px;
+    flex-shrink:0;
+  }
+
+  .stay{
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px 18px;
+    margin:0 0 6px;
+  }
+  .stay .label{
+    font-size:12px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    font-weight:800;
+    color:var(--muted);
+    margin:0 0 6px;
+  }
+  .stay p{margin:0;font-size:16px;font-weight:600;}
+  .stay a{color:var(--call);text-decoration:none;font-weight:700;}
+
+  footer{
+    padding:16px 24px 28px;
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+    border-top:1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stripe"></div>
+  <header>
+    <p class="eyebrow" id="eyebrow">Emergency contact</p>
+    <h1>Lili</h1>
+    <p class="subline" id="subline">10 years old · lives in Belgium</p>
+  </header>
+
+  <nav class="langs">
+    <button class="active" data-lang="en" onclick="setLang('en')">🇬🇧 EN</button>
+    <button data-lang="fr" onclick="setLang('fr')">🇫🇷 FR</button>
+    <button data-lang="nl" onclick="setLang('nl')">🇳🇱 NL</button>
+  </nav>
+
+  <main>
+    <!-- NEDERLANDS -->
+    <section class="panel" id="panel-nl">
+      <p class="lede">Ik ben mijn ouders kwijt. Ik spreek Nederlands. Bel alsjeblieft mijn <strong>mama</strong> of <strong>papa</strong>. Misschien ben ik samen met mijn broertje <strong>Simon (6 jaar)</strong>.</p>
+      <div class="contacts">
+        <a class="call" href="tel:+32472803835"><span><span class="who">Mama · Marjolijn</span><span class="num">+32 472 80 38 35</span></span><span class="icon">📞</span></a>
+        <a class="call" href="tel:+32498300971"><span><span class="who">Papa · Willem</span><span class="num">+32 498 30 09 71</span></span><span class="icon">📞</span></a>
+      </div>
+      <div class="stay">
+        <p class="label">Verblijfplaats tijdens deze reis</p>
+        <p>7 Rue Saint-Séverin, Parijs, Île-de-France 75005</p>
+      </div>
+    </section>
+
+    <!-- FRANÇAIS -->
+    <section class="panel" id="panel-fr">
+      <p class="lede">J'ai perdu mes parents. Je parle néerlandais. Merci d'appeler ma <strong>maman</strong> ou mon <strong>papa</strong>. Je suis peut-être avec mon petit frère <strong>Simon (6 ans)</strong>.</p>
+      <div class="contacts">
+        <a class="call" href="tel:+32472803835"><span><span class="who">Maman · Marjolijn</span><span class="num">+32 472 80 38 35</span></span><span class="icon">📞</span></a>
+        <a class="call" href="tel:+32498300971"><span><span class="who">Papa · Willem</span><span class="num">+32 498 30 09 71</span></span><span class="icon">📞</span></a>
+      </div>
+      <div class="stay">
+        <p class="label">Lieu de séjour pendant ce voyage</p>
+        <p>7 Rue Saint-Séverin, Paris, Île-de-France 75005</p>
+      </div>
+    </section>
+
+    <!-- ENGLISH -->
+    <section class="panel active" id="panel-en">
+      <p class="lede">I am lost from my parents. I speak Dutch. Please call my <strong>mum</strong> or <strong>dad</strong>. I may be together with my little brother <strong>Simon (6 years old)</strong>.</p>
+      <div class="contacts">
+        <a class="call" href="tel:+32472803835"><span><span class="who">Mum · Marjolijn</span><span class="num">+32 472 80 38 35</span></span><span class="icon">📞</span></a>
+        <a class="call" href="tel:+32498300971"><span><span class="who">Dad · Willem</span><span class="num">+32 498 30 09 71</span></span><span class="icon">📞</span></a>
+      </div>
+      <div class="stay">
+        <p class="label">Staying here during this trip</p>
+        <p>7 Rue Saint-Séverin, Paris, Île-de-France 75005</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Deze pagina bevat geen persoonsgegevens buiten wat nodig is om contact op te nemen.</footer>
+</div>
+
+<script>
+  const texts = {
+    nl: {eyebrow:"Noodcontact", subline:"6 jaar · woont in België"},
+    fr: {eyebrow:"Contact d'urgence", subline:"6 ans · habite en Belgique"},
+    en: {eyebrow:"Emergency contact", subline:"6 years old · lives in Belgium"}
+  };
+  function setLang(lang){
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    document.getElementById('panel-'+lang).classList.add('active');
+    document.querySelectorAll('nav.langs button').forEach(b=>b.classList.toggle('active', b.dataset.lang===lang));
+    document.getElementById('eyebrow').textContent = texts[lang].eyebrow;
+    document.getElementById('subline').textContent = texts[lang].subline;
+    document.documentElement.lang = lang;
+  }
+</script>
+</body>
+</html>
